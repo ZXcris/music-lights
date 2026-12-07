@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Lights — Iluminación musical inteligente</title>
+<meta name="description" content="Music Lights analiza tu música y transforma cada ritmo en una experiencia visual dinámica y sincronizada.">
+<style>
+/* Dirección visual: Open Design · modern-minimal (Linear / Vercel)
+   Paleta y postura tomadas de `od tools directions --id modern-minimal`. */
+:root{
+  --bg: oklch(99% 0.002 240);
+  --surface: oklch(100% 0 0);
+  --fg: oklch(18% 0.012 250);
+  --muted: oklch(54% 0.012 250);
+  --border: oklch(92% 0.005 250);
+  --accent: oklch(58% 0.18 255);
+  --accent-press: oklch(50% 0.19 255);
+  --radius: 14px;
+  --display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+  --body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+/* Nav: frosted, hairline, una sola marca */
+header{
+  position:sticky;top:0;z-index:10;
+  backdrop-filter:saturate(180%) blur(14px);
+  background:color-mix(in oklch, var(--bg) 82%, transparent);
+  border-bottom:1px solid var(--border);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-0.02em}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.nav a.ghost{
+  font-size:13px;color:var(--muted);text-decoration:none;
+  padding:8px 12px;border:1px solid var(--border);border-radius:999px;
+}
+.nav a.ghost:hover{color:var(--fg);border-color:color-mix(in oklch,var(--fg) 18%,var(--border))}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:80px 0 64px}
+h1{
+  font-family:var(--display);font-size:clamp(32px,4.6vw,52px);line-height:1.06;
+  letter-spacing:-0.028em;margin:0 0 16px;font-weight:650;
+}
+.lead{color:var(--muted);font-size:17px;max-width:46ch;margin:0 0 28px}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:#fff;text-decoration:none;font-weight:600;
+  padding:15px 24px;border-radius:12px;font-size:15px;letter-spacing:0.01em;
+  border:1px solid color-mix(in oklch,var(--accent) 70%, black);
+}
+.cta:hover{background:var(--accent-press)}
+.cta:active{transform:translateY(1px)}
+.under-cta{margin-top:14px;font-size:13px;color:var(--muted)}
+
+/* Momento de producto: pantalla negra + destello (la identidad de la app) */
+.stage{display:flex;justify-content:center}
+.device{
+  width:min(280px,100%);aspect-ratio:9/19;border-radius:32px;background:#000;
+  border:1px solid color-mix(in oklch,var(--fg) 22%, white);
+  box-shadow:0 24px 60px -24px color-mix(in oklch, var(--fg) 32%, transparent);
+  display:grid;place-items:center;overflow:hidden;position:relative;
+}
+.pulse{
+  width:62%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,
+     oklch(98% 0.06 300) 0%,
+     oklch(75% 0.24 300) 38%,
+     oklch(55% 0.26 285 / .35) 62%,
+     transparent 74%);
+  filter:blur(2px);
+}
+.notch{position:absolute;top:12px;width:84px;height:8px;border-radius:999px;background:#0d0d0f}
+
+/* Ficha técnica */
+.specs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface);
+}
+.spec{padding:18px 20px;border-right:1px solid var(--border)}
+.spec:last-child{border-right:0}
+.spec dt{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.spec dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.hash{
+  grid-column:1/-1;padding:14px 20px;border-top:1px solid var(--border);
+  display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;
+}
+.hash span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hash code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+  word-break:break-all;color:var(--fg);font-variant-numeric:tabular-nums;
+}
+
+/* Secciones */
+section{padding:44px 0}
+h2{font-family:var(--display);font-size:15px;letter-spacing:0.02em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+ol.steps{margin:0;padding-left:18px;color:var(--fg)}
+ol.steps li{margin:0 0 10px;color:var(--muted)}
+ol.steps li strong{color:var(--fg);font-weight:600}
+ul.perms{list-style:none;margin:0;padding:0}
+ul.perms li{padding:12px 0;border-bottom:1px solid var(--border);color:var(--muted);font-size:14px}
+ul.perms li:last-child{border-bottom:0}
+ul.perms b{color:var(--fg);font-weight:600}
+
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:12.5px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:36px;padding:56px 0 40px}
+  .stage{order:-1}
+  .device{width:200px}
+  .specs{grid-template-columns:1fr 1fr}
+  .spec:nth-child(2){border-right:0}
+  .spec:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .cols{grid-template-columns:1fr;gap:32px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="dot" aria-hidden="true"></span> Music Lights</div>
+    <a class="ghost" href="#instalar">Instalar</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Tu música,<br>convertida en luz.</h1>
+      <p class="lead">Iluminación musical inteligente. Analiza tu música y transforma cada ritmo en una experiencia visual dinámica y sincronizada.</p>
+      <a class="cta" href="MusicLights-V1.apk" download>Descargar para Android</a>
+      <p class="under-cta">Versión V1 · Android 7.0 o superior · 1,58 MB</p>
+    </div>
+    <div class="stage">
+      <div class="device" role="img" aria-label="Pantalla de Music Lights con un destello de luz">
+        <div class="notch"></div>
+        <div class="pulse"></div>
+      </div>
+    </div>
+  </section>
+
+  <dl class="specs">
+    <div class="spec"><dt>Versión</dt><dd>V1 (1.0)</dd></div>
+    <div class="spec"><dt>Tamaño</dt><dd>1 653 972 bytes</dd></div>
+    <div class="spec"><dt>Android</dt><dd>7.0+</dd></div>
+    <div class="spec"><dt>Arquitectura</dt><dd>ARM 32/64 · x86_64</dd></div>
+    <div class="hash">
+      <span>SHA-256</span>
+      <code id="sha">f8a5e5c5905bbae4013548c2ceaffb0be968c5e1ab1a81af353b9e92f901bfbc</code>
+    </div>
+  </dl>
+
+  <section id="instalar" class="cols">
+    <div>
+      <h2>Instalar</h2>
+      <ol class="steps">
+        <li><strong>Descarga el APK</strong> desde el botón de arriba.</li>
+        <li><strong>Ábrelo</strong> y permite «Instalar apps desconocidas» para tu navegador si Android lo pide.</li>
+        <li><strong>Concede el micrófono</strong> y, para escuchar el audio interno, acepta la captura del sistema.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Permisos</h2>
+      <ul class="perms">
+        <li><b>Micrófono</b> — escucha la música del ambiente cuando la captura interna no está disponible.</li>
+        <li><b>Captura de audio del sistema</b> — analiza la música del reproductor sin grabarla ni enviarla.</li>
+        <li><b>Acceso a notificaciones</b> — solo lee título, artista y estado del reproductor.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Music Lights V1</span>
+    <span>Todo el análisis ocurre en tu dispositivo.</span>
+  </div>
+</footer>
+
+</body>
+</html>
